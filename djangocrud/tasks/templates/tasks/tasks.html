@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-5">Mis Tareas</h1>
+    </div>
+
+    <div class="mb-4">
+        <a href="/tasks/create/" class="btn btn-dark">
+            + Crear tarea
+        </a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+            <h2 class="h4 mb-0">Tareas pendientes</h2>
+        </div>
+
+        <div class="card-body">
+            <ul class="list-group">
+                {% for task in tasks %}
+                    {% if not task.datecompleted %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="{% url 'task_detail' task.id %}" class="text-decoration-none">
+                                {{ task.title }}
+                            </a>
+                            <span class="badge bg-black">Pendiente</span>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            <h2 class="h4 mb-0">Tareas completadas</h2>
+        </div>
+
+        <div class="card-body">
+            <ul class="list-group">
+                {% for task in tasks %}
+                    {% if task.datecompleted %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="{% url 'task_detail' task.id %}" class="text-decoration-none">
+                                {{ task.title }}
+                            </a>
+                            <span class="badge bg-success">Completada</span>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+</main>
+
+{% endblock %}

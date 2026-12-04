@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main class="container py-5">
+
+    <section class="card card-body">
+
+        <h1 class="display-1 text-center">Sistema de Tareas</h1>
+
+        <p class="text-center">
+            Bienvenido al mejor sistema de tareas del mundo.
+        </p>
+
+        <div class="text-center">
+
+            {% if user.is_authenticated %}
+
+                <a class="btn btn-dark" href="{% url 'tasks' %}">
+                    Ver mis tareas
+                </a>
+
+            {% else %}
+
+                <a class="btn btn-secondary" href="/signin/">
+                    Iniciar sesión
+                </a>
+
+                <a class="btn btn-dark" href="/signup/">
+                    Registrarse
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

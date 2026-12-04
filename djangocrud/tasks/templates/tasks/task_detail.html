@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card card-body shadow-sm">
+
+                <h1 class="text-center mb-4">
+                    {{ task.title }}
+                </h1>
+
+                <div class="mb-3">
+                    <h5>Descripción</h5>
+                    <p class="text-muted">
+                        {{ task.description|default:"Sin descripción" }}
+                    </p>
+                </div>
+
+                <div class="mb-3">
+                    <h5>Importancia</h5>
+                    {% if task.important %}
+                        <span class="bg-danger">Importante</span>
+                    {% else %}
+                        <span class="bg-secondary">Normal</span>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <h5>Fecha de creación</h5>
+                    <p>{{ task.created|date:"d/m/Y H:i" }}</p>
+                </div>
+
+                <div class="mb-3">
+                    <h5>Estado</h5>
+                    {% if task.datecompleted %}
+                        <span class="bg-success">Completada</span>
+                        <p class="mt-2">
+                            Fecha de finalización:
+                            {{ task.datecompleted|date:"d/m/Y H:i" }}
+                        </p>
+                    {% else %}
+                        <span class="bg-warning text-dark">Pendiente</span>
+                    {% endif %}
+                </div>
+
+                <hr>
+
+                <div class="d-grid gap-2">
+
+                    <a href="{% url 'tasks' %}" class="btn btn-secondary">
+                        Volver a Tareas
+                    </a>
+
+                    <a href="{% url 'edit_task' task.id %}" class="btn btn-dark">
+                        Editar tarea
+                    </a>
+
+                    {% if not task.datecompleted %}
+                        <form method="POST" action="{% url 'complete_task' task.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success w-100">
+                                Marcar completa
+                            </button>
+                        </form>
+                    {% endif %}
+
+                    <form method="POST" action="{% url 'delete_task' task.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger w-100">
+                            Eliminar tarea
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</main>
+
+{% endblock %}

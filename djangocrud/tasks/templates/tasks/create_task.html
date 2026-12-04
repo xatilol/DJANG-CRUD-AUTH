@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main class="container">
+    <div class="row">
+        <div class="col-md-4 offset-md-4 mt-5">
+
+            <form method="POST" class="card card-body">
+                <h1 class="text-center">Crear tarea</h1>
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="{{ form.title.id_for_label }}">Título:</label>
+                    {{ form.title }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.description.id_for_label }}">Descripción:</label>
+                    {{ form.description }}
+                </div>
+
+                <div class="form-check mb-3">
+                    {{ form.important }}
+                    <label class="form-check-label" for="{{ form.important.id_for_label }}">
+                        Tarea importante
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-dark">Guardar tarea</button>
+
+                <a href="{% url 'tasks' %}" class="btn btn-secondary mt-2">
+                    Cancelar
+                </a>
+            </form>
+
+        </div>
+    </div>
+</main>
+
+{% endblock %}
